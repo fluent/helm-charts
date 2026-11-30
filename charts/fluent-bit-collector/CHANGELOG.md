@@ -14,9 +14,15 @@
 
 ## [UNRELEASED]
 
+## [v1.1.4] - 2026-11-30
+
 ### Added
 
 - Add support for `tpl` evaluation in `podAnnotations`. ([#754](https://github.com/fluent/helm-charts/pull/754)) @Frapschen
+
+### Changed
+
+- Update _Fluent Bit_ OCI image to [v5.1.5](https://github.com/fluent/fluent-bit/releases/tag/v5.1.5). ([#773](https://github.com/fluent/helm-charts/pull/773)) @stevehipwell
 
 ## [v1.1.3] - 2026-10-01
 
@@ -128,6 +134,7 @@
 RELEASE LINKS
 -->
 [UNRELEASED]: https://github.com/fluent/helm-charts/tree/main/charts/fluent-bit-collector
+[v1.1.4]: https://github.com/fluent/helm-charts/releases/tag/fluent-bit-collector-1.1.4
 [v1.1.3]: https://github.com/fluent/helm-charts/releases/tag/fluent-bit-collector-1.1.3
 [v1.1.2]: https://github.com/fluent/helm-charts/releases/tag/fluent-bit-collector-1.1.2
 [v1.1.1]: https://github.com/fluent/helm-charts/releases/tag/fluent-bit-collector-1.1.1
