@@ -1,9 +1,9 @@
 # fluent-bit
 
-![Version: 0.58.4](https://img.shields.io/badge/Version-0.58.4-informational?style=flat-square) ![AppVersion: 5.1.5](https://img.shields.io/badge/AppVersion-5.1.5-informational?style=flat-square)
+![Version: 0.59.0](https://img.shields.io/badge/Version-0.59.0-informational?style=flat-square) ![AppVersion: 5.2.1](https://img.shields.io/badge/AppVersion-5.2.1-informational?style=flat-square)
 
 > [!WARNING]
-> This chart has been superceded by the [fluent-bit-aggregator](https://artifacthub.io/packages/helm/fluent-bit-aggregator/fluent-bit-aggregator) & [fluent-bit-collector](https://artifacthub.io/packages/helm/fluent-bit-collector/fluent-bit-collector) charts; please use those charts instead as this chart is due to be deprecated. If you have a use case that is currently not supported by the new charts, please raise an issue in the [fluent-helm-charts](https://github.com/fluent/helm-charts) repository.
+> This chart has been superceded by the [fluent-bit-aggregator](https://artifacthub.io/packages/helm/fluent-bit-aggregator/fluent-bit-aggregator) & [fluent-bit-collector](https://artifacthub.io/packages/helm/fluent-bit-collector/fluent-bit-collector) charts; please use those charts instead as this chart will be deprecated when _Fluent Bit_ `5.3.0` is reelased. If you have a use case that is currently not supported by the new charts, please raise an issue in the [fluent-helm-charts](https://github.com/fluent/helm-charts) repository.
 
 **Homepage:** <https://fluentbit.io/>
 
@@ -27,7 +27,7 @@
 To install the chart using the recommended OCI method you can use the following command.
 
 ```shell
-helm upgrade --install fluent-bit oci://ghcr.io/fluent/helm-charts/fluent-bit --version 0.58.4
+helm upgrade --install fluent-bit oci://ghcr.io/fluent/helm-charts/fluent-bit --version 0.59.0
 ```
 
 #### Verification
@@ -35,7 +35,7 @@ helm upgrade --install fluent-bit oci://ghcr.io/fluent/helm-charts/fluent-bit --
 As the OCI chart release is signed by [Cosign](https://github.com/sigstore/cosign) you can verify the chart before installing it by running the following command.
 
 ```shell
-cosign verify --certificate-oidc-issuer https://token.actions.githubusercontent.com --certificate-identity-regexp 'https://github\.com/action-stars/helm-workflows/\.github/workflows/release\.yaml@.+' --certificate-github-workflow-repository fluent/helm-charts --certificate-github-workflow-name Release ghcr.io/fluent/helm-charts/fluent-bit:0.58.4
+cosign verify --certificate-oidc-issuer https://token.actions.githubusercontent.com --certificate-identity-regexp 'https://github\.com/action-stars/helm-workflows/\.github/workflows/release\.yaml@.+' --certificate-github-workflow-repository fluent/helm-charts --certificate-github-workflow-name Release ghcr.io/fluent/helm-charts/fluent-bit:0.59.0
 ```
 
 ### Non-OCI Repository
@@ -44,7 +44,7 @@ Alternatively you can use the legacy non-OCI method via the following commands.
 
 ```shell
 helm repo add fluent https://fluent.github.io/helm-charts/
-helm upgrade --install fluent-bit fluent/fluent-bit --version 0.58.4
+helm upgrade --install fluent-bit fluent/fluent-bit --version 0.59.0
 ```
 
 ## Values

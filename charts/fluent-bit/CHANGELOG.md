@@ -14,6 +14,19 @@
 
 ## [UNRELEASED]
 
+## [v0.59.0] - 2026-11-30
+
+> [!WARNING]
+> This chart will be deprecated when _Fluent Bit_ `5.3.0` is released, please upgrade to the [fluent-bit-aggregator](https://artifacthub.io/packages/helm/fluent-bit-aggregator/fluent-bit-aggregator) & [fluent-bit-collector](https://artifacthub.io/packages/helm/fluent-bit-collector/fluent-bit-collector) charts.
+
+### Added
+
+- Add chart deprecation announcement. ([#774](https://github.com/fluent/helm-charts/pull/774)) @stevehipwell
+
+### Changed
+
+- Update _Fluent Bit_ OCI image to [v5.2.1](https://github.com/fluent/fluent-bit/releases/tag/v5.2.1). ([#774](https://github.com/fluent/helm-charts/pull/774)) @stevehipwell
+
 ## [v0.58.4] - 2026-11-30
 
 ### Added
@@ -147,6 +160,7 @@ RELEASE LINKS
 -->
 
 [UNRELEASED]: https://github.com/fluent/helm-charts/tree/main/charts/fluent-bit
+[v0.59.0]: https://github.com/fluent/helm-charts/releases/tag/fluent-bit-0.59.0
 [v0.58.4]: https://github.com/fluent/helm-charts/releases/tag/fluent-bit-0.58.4
 [v0.58.3]: https://github.com/fluent/helm-charts/releases/tag/fluent-bit-0.58.3
 [v0.58.2]: https://github.com/fluent/helm-charts/releases/tag/fluent-bit-0.58.2
