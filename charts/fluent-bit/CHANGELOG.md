@@ -14,13 +14,19 @@
 
 ## [UNRELEASED]
 
+## [v0.58.4] - 2026-11-30
+
 ### Added
 
 - Add support for `tpl` evaluation in `podAnnotations`. ([#754](https://github.com/fluent/helm-charts/pull/754)) @Frapschen
 
+### Changed
+
+- Update _Fluent Bit_ OCI image to [v5.1.5](https://github.com/fluent/fluent-bit/releases/tag/v5.1.5). ([#773](https://github.com/fluent/helm-charts/pull/773)) @stevehipwell
+
 ### Fixed
 
-- Fix `helm test` failing with "already exists" after a previous failed test run by adding the `before-hook-creation` delete policy to the test pod. ([#769](https://github.com/fluent/helm-charts/pull/769))
+- Fix `helm test` failing with already exists after a previous failed test run by adding the `before-hook-creation` delete policy to the test pod. ([#769](https://github.com/fluent/helm-charts/pull/769))
 
 ## [v0.58.3] - 2026-10-01
 
@@ -141,6 +147,7 @@ RELEASE LINKS
 -->
 
 [UNRELEASED]: https://github.com/fluent/helm-charts/tree/main/charts/fluent-bit
+[v0.58.4]: https://github.com/fluent/helm-charts/releases/tag/fluent-bit-0.58.4
 [v0.58.3]: https://github.com/fluent/helm-charts/releases/tag/fluent-bit-0.58.3
 [v0.58.2]: https://github.com/fluent/helm-charts/releases/tag/fluent-bit-0.58.2
 [v0.58.1]: https://github.com/fluent/helm-charts/releases/tag/fluent-bit-0.58.1

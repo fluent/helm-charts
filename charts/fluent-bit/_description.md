@@ -1,0 +1,2 @@
+> [!WARNING]
+> This chart has been superceded by the [fluent-bit-aggregator](https://artifacthub.io/packages/helm/fluent-bit-aggregator/fluent-bit-aggregator) & [fluent-bit-collector](https://artifacthub.io/packages/helm/fluent-bit-collector/fluent-bit-collector) charts; please use those charts instead as this chart is due to be deprecated. If you have a use case that is currently not supported by the new charts, please raise an issue in the [fluent-helm-charts](https://github.com/fluent/helm-charts) repository.
