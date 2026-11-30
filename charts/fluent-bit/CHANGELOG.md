@@ -14,6 +14,10 @@
 
 ## [UNRELEASED]
 
+### Added
+
+- Add support for `tpl` evaluation in `podAnnotations`. ([#754](https://github.com/fluent/helm-charts/pull/754)) @Frapschen
+
 ### Fixed
 
 - Fix `helm test` failing with "already exists" after a previous failed test run by adding the `before-hook-creation` delete policy to the test pod. ([#769](https://github.com/fluent/helm-charts/pull/769))
