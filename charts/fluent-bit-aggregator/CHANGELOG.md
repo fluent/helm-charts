@@ -14,6 +14,12 @@
 
 ## [UNRELEASED]
 
+## [v1.2.0] - 2026-11-30
+
+### Changed
+
+- Update _Fluent Bit_ OCI image to [v5.2.1](https://github.com/fluent/fluent-bit/releases/tag/v5.2.1). ([#774](https://github.com/fluent/helm-charts/pull/774)) @stevehipwell
+
 ## [v1.1.4] - 2026-11-30
 
 ### Added
@@ -130,6 +136,7 @@
 RELEASE LINKS
 -->
 [UNRELEASED]: https://github.com/fluent/helm-charts/tree/main/charts/fluent-bit-aggregator
+[v1.2.0]: https://github.com/fluent/helm-charts/releases/tag/fluent-bit-aggregator-1.2.0
 [v1.1.4]: https://github.com/fluent/helm-charts/releases/tag/fluent-bit-aggregator-1.1.4
 [v1.1.3]: https://github.com/fluent/helm-charts/releases/tag/fluent-bit-aggregator-1.1.3
 [v1.1.2]: https://github.com/fluent/helm-charts/releases/tag/fluent-bit-aggregator-1.1.2
