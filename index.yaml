@@ -3,6 +3,41 @@ entries:
   fluent-bit:
   - annotations:
       artifacthub.io/changes: |-
+        - kind: added
+          description: "Add support for tpl evaluation in podAnnotations."
+        - kind: changed
+          description: "Update Fluent Bit OCI image to v5.1.5."
+        - kind: fixed
+          description: "Fix helm test failing with already exists after a previous failed test run by adding the before-hook-creation delete policy to the test pod."
+    apiVersion: v1
+    appVersion: 5.1.5
+    created: "2026-11-30T11:43:42.454473774Z"
+    description: Fast and lightweight log processor and forwarder for Linux, OSX and
+      BSD family operating systems.
+    digest: 8e571017d4773b2ac3658a2797410b0250365cf9d8ec544e5e905e3b9a1d1cdf
+    home: https://fluentbit.io/
+    icon: https://raw.githubusercontent.com/cncf/artwork/master/projects/fluentd/fluentbit/icon/fluentbit-icon-color.svg
+    keywords:
+    - logging
+    - fluent-bit
+    - fluentd
+    maintainers:
+    - email: eduardo@calyptia.com
+      name: edsiper
+    - email: naseem@transit.app
+      name: naseemkullah
+    - email: towmeykaw@gmail.com
+      name: Towmeykaw
+    - email: steve.hipwell@gmail.com
+      name: stevehipwell
+    name: fluent-bit
+    sources:
+    - https://github.com/fluent/fluent-bit/
+    urls:
+    - https://github.com/fluent/helm-charts/releases/download/fluent-bit-0.58.4/fluent-bit-0.58.4.tgz
+    version: 0.58.4
+  - annotations:
+      artifacthub.io/changes: |-
         - kind: changed
           description: "Update Fluent Bit OCI image to v5.1.3."
     apiVersion: v1
@@ -9096,4 +9131,4 @@ entries:
     urls:
     - https://github.com/fluent/helm-charts/releases/download/fluentd-aggregator-1.0.0-beta.1/fluentd-aggregator-1.0.0-beta.1.tgz
     version: 1.0.0-beta.1
-generated: "2026-11-19T11:32:06.486045194Z"
+generated: "2026-11-30T11:43:42.454834327Z"
