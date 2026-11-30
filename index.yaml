@@ -6916,6 +6916,36 @@ entries:
   - annotations:
       artifacthub.io/alternativeName: fluent-bit
       artifacthub.io/changes: |-
+        - kind: changed
+          description: "Update Fluent Bit OCI image to v5.2.1."
+    apiVersion: v2
+    appVersion: 5.2.1
+    created: "2026-11-30T14:47:07.624207613Z"
+    description: Helm chart for Fluent Bit running as a collector DaemonSet.
+    digest: 7a70c9e2a0d55ef4dfb5525599740cca3b03090e7fa31001fd0a6209840e58d5
+    home: https://fluentbit.io/
+    icon: https://raw.githubusercontent.com/fluent/helm-charts/main/charts/fluent-bit-collector/icon.png
+    keywords:
+    - fluent
+    - fluentd
+    - fluent bit
+    - logging
+    - collector
+    maintainers:
+    - email: steve.hipwell@gmail.com
+      name: stevehipwell
+      url: https://github.com/stevehipwell
+    name: fluent-bit-collector
+    sources:
+    - https://github.com/fluent/fluent-bit/
+    - https://github.com/fluent/helm-charts/
+    type: application
+    urls:
+    - https://github.com/fluent/helm-charts/releases/download/fluent-bit-collector-1.2.0/fluent-bit-collector-1.2.0.tgz
+    version: 1.2.0
+  - annotations:
+      artifacthub.io/alternativeName: fluent-bit
+      artifacthub.io/changes: |-
         - kind: added
           description: "Add support for tpl evaluation in podAnnotations."
         - kind: changed
@@ -9258,4 +9288,4 @@ entries:
     urls:
     - https://github.com/fluent/helm-charts/releases/download/fluentd-aggregator-1.0.0-beta.1/fluentd-aggregator-1.0.0-beta.1.tgz
     version: 1.0.0-beta.1
-generated: "2026-11-30T14:46:17.611214659Z"
+generated: "2026-11-30T14:47:07.624566928Z"
