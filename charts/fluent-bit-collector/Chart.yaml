@@ -2,8 +2,8 @@ apiVersion: v2
 name: fluent-bit-collector
 description: Helm chart for Fluent Bit running as a collector DaemonSet.
 type: application
-version: 1.2.0
-appVersion: 5.2.1
+version: 1.2.1
+appVersion: 5.2.2
 keywords:
   - fluent
   - fluentd
