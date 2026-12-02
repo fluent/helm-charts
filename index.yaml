@@ -8470,6 +8470,46 @@ entries:
   fluent-operator-fluentd-crds:
   - annotations:
       artifacthub.io/changes: |-
+        - kind: added
+          description: "Add the prometheus, prometheus_monitor and prometheus_output_monitor inputs (#2128)."
+        - kind: added
+          description: "Let a catch-all filter keep its place in the filter order (#2125)."
+        - kind: added
+          description: "Add ports to expose inputs the operator can't derive ports for (#2090)."
+        - kind: added
+          description: "Support a PodDisruptionBudget for the Fluentd StatefulSet (#2085)."
+        - kind: fixed
+          description: "Set spec."
+    apiVersion: v2
+    appVersion: 3.12.0
+    created: "2026-12-02T15:09:05.87543974Z"
+    description: Custom Resource Definitions (CRDs) for Fluentd. Provides full Helm
+      lifecycle management for all Fluentd CRDs used by Fluent Operator.
+    digest: c0dc2ff4590479edc9ec87154c3e1d5989698f446233944b0ebaeaab648b39d5
+    home: https://github.com/fluent/fluent-operator
+    icon: https://raw.githubusercontent.com/fluent/fluent-operator/master/docs/images/fluent-operator-icon.svg
+    keywords:
+    - logging
+    - fluentd
+    - fluent-operator
+    - crds
+    maintainers:
+    - email: dehaocheng@kubesphere.io
+      name: wenchajun
+    - email: marco.franssen@gmail.com
+      name: marcofranssen
+      url: https://marcofranssen.nl
+    - email: joshbaird@gmail.com
+      name: joshuabaird
+    name: fluent-operator-fluentd-crds
+    sources:
+    - https://github.com/fluent/fluent-operator/tree/master/charts/fluent-operator-fluentd-crds
+    type: application
+    urls:
+    - https://github.com/fluent/helm-charts/releases/download/fluent-operator-fluentd-crds-4.5.0/fluent-operator-fluentd-crds-4.5.0.tgz
+    version: 4.5.0
+  - annotations:
+      artifacthub.io/changes: |-
         - kind: changed
           description: "Updated Fluentd CRD with the latest Kubernetes API schemas (#2041)."
     apiVersion: v2
@@ -9447,4 +9487,4 @@ entries:
     urls:
     - https://github.com/fluent/helm-charts/releases/download/fluentd-aggregator-1.0.0-beta.1/fluentd-aggregator-1.0.0-beta.1.tgz
     version: 1.0.0-beta.1
-generated: "2026-12-02T15:08:11.344967596Z"
+generated: "2026-12-02T15:09:05.875691589Z"
