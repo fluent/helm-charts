@@ -7491,6 +7491,99 @@ entries:
   - annotations:
       artifacthub.io/changes: |-
         - kind: added
+          description: "Add the geoip2 filter (#2147)."
+        - kind: added
+          description: "Add the kafka input (#2143)."
+        - kind: added
+          description: "Add the prometheus_remote_write input (#2145)."
+        - kind: added
+          description: "Add the type_converter filter (#2132)."
+        - kind: added
+          description: "Add the prometheus, prometheus_monitor and prometheus_output_monitor inputs (#2128)."
+        - kind: added
+          description: "Let a catch-all filter keep its place in the filter order (#2125)."
+        - kind: added
+          description: "Let a ClusterFilter run after the namespaced Filters (#2121)."
+        - kind: added
+          description: "Add the sysinfo filter (#2134)."
+        - kind: added
+          description: "Add totalLimitSize to the forward output (#2127)."
+        - kind: added
+          description: "Add serviceAccountName to run Fluent Bit as an existing ServiceAccount (#2120)."
+        - kind: added
+          description: "Let a ClusterFilter name the namespace of its Lua script ConfigMap (#2108)."
+        - kind: added
+          description: "Add keyNotExists to the modify filter conditions (#2111)."
+        - kind: added
+          description: "Add the mkdir option to the file output (#2097)."
+        - kind: added
+          description: "Add the azure_logs_ingestion output (#2107)."
+        - kind: added
+          description: "Read Kafka output rdkafka properties from secrets (#2096)."
+        - kind: added
+          description: "Add ports to expose inputs the operator can't derive ports for (#2090)."
+        - kind: added
+          description: "Make the namespace routing rewrite_tag key configurable (#2088)."
+        - kind: added
+          description: "Support a PodDisruptionBudget for the Fluentd StatefulSet (#2085)."
+        - kind: added
+          description: "Add flush interval options to the log_to_metrics filter (#2084)."
+        - kind: added
+          description: "Add compress option to the forward output (#2083)."
+        - kind: changed
+          description: "The operator now creates one ClusterRole per FluentBit, Collector and Fluentd instance instead of one shared ClusterRole per component. The operator ClusterRole gains delete on clusterrolebindings and access to poddisruptionbudgets. Rules added by hand to the old shared ClusterRoles no longer apply; move them to spec.rbacRules. See the v3.12."
+        - kind: changed
+          description: "fluentbit.output.loki."
+        - kind: changed
+          description: "Bumped default Fluent Bit image tag to 5.2."
+        - kind: changed
+          description: "Bumped fluent-operator to v3.12."
+        - kind: fixed
+          description: "Render structuredMetadataKeys of the Loki output as structured_metadata_map_keys (#2150)."
+        - kind: fixed
+          description: "Set spec."
+        - kind: fixed
+          description: "Honor buffer."
+        - kind: fixed
+          description: "Use the buffer scope in the Fluentd OpenSearch output (#2115)."
+        - kind: fixed
+          description: "Honor logstashFormat: false in the Fluentd ES and OpenSearch outputs (#2114)."
+        - kind: fixed
+          description: "Honor logstashFormat: false in the Elasticsearch ClusterOutput (#2113)."
+        - kind: fixed
+          description: "Set the pod annotations on the DaemonSet too (#2112)."
+        - kind: fixed
+          description: "Give each instance its own ClusterRole so rbacRules aren't overwritten (#2094)."
+    apiVersion: v2
+    appVersion: 3.12.0
+    created: "2026-12-02T15:07:13.663150907Z"
+    description: Kubernetes operator for Fluent Bit and Fluentd—define collectors,
+      pipelines, and outputs as custom resources.
+    digest: 3dfd3b8786b19fb0c39a48c953990890d2148a2c18adedcffce9611d494ae479
+    home: https://github.com/fluent/fluent-operator
+    icon: https://raw.githubusercontent.com/fluent/fluent-operator/master/docs/images/fluent-operator-icon.svg
+    keywords:
+    - logging
+    - fluent-bit
+    - fluentd
+    - operator
+    maintainers:
+    - email: dehaocheng@kubesphere.io
+      name: wenchajun
+    - email: marco.franssen@gmail.com
+      name: marcofranssen
+      url: https://marcofranssen.nl
+    - email: joshbaird@gmail.com
+      name: joshuabaird
+    name: fluent-operator
+    sources:
+    - https://github.com/fluent/fluent-operator
+    urls:
+    - https://github.com/fluent/helm-charts/releases/download/fluent-operator-4.5.0/fluent-operator-4.5.0.tgz
+    version: 4.5.0
+  - annotations:
+      artifacthub.io/changes: |-
+        - kind: added
           description: "excludePath support for the Fluent Bit tail input (#2074)."
         - kind: added
           description: "autoExtractTimestamp support for the Splunk Fluent Bit output (#2063)."
@@ -9288,4 +9381,4 @@ entries:
     urls:
     - https://github.com/fluent/helm-charts/releases/download/fluentd-aggregator-1.0.0-beta.1/fluentd-aggregator-1.0.0-beta.1.tgz
     version: 1.0.0-beta.1
-generated: "2026-11-30T14:47:07.624566928Z"
+generated: "2026-12-02T15:07:13.663650939Z"
