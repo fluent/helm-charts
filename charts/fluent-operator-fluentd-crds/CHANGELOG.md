@@ -14,6 +14,19 @@
 
 ## [UNRELEASED]
 
+## [v4.5.0] - 2026-12-02
+
+### Added
+
+- Add the prometheus, prometheus_monitor and prometheus_output_monitor inputs ([#2128](https://github.com/fluent/fluent-operator/pull/2128))
+- Let a catch-all filter keep its place in the filter order ([#2125](https://github.com/fluent/fluent-operator/pull/2125))
+- Add ports to expose inputs the operator can't derive ports for ([#2090](https://github.com/fluent/fluent-operator/pull/2090))
+- Support a PodDisruptionBudget for the Fluentd StatefulSet ([#2085](https://github.com/fluent/fluent-operator/pull/2085))
+
+### Fixed
+
+- Set spec.annotations on the StatefulSet and DaemonSet too ([#2119](https://github.com/fluent/fluent-operator/pull/2119))
+
 ## [v4.4.0] - 2026-10-28
 
 ### Changed
@@ -48,6 +61,7 @@
 RELEASE LINKS
 -->
 [UNRELEASED]: https://github.com/fluent/helm-charts/tree/main/charts/fluent-operator-crds-fluentd
+[v4.5.0]: https://github.com/fluent/helm-charts/releases/tag/fluent-operator-fluentd-crds-4.5.0
 [v4.4.0]: https://github.com/fluent/helm-charts/releases/tag/fluent-operator-crds-fluentd-4.4.0
 [v4.3.0]: https://github.com/fluent/helm-charts/releases/tag/fluent-operator-crds-fluentd-4.3.0
 [v4.2.0]: https://github.com/fluent/helm-charts/releases/tag/fluent-operator-crds-fluentd-4.2.0
