@@ -1,6 +1,6 @@
 # fluent-operator
 
-![Version: 4.4.0](https://img.shields.io/badge/Version-4.4.0-informational?style=flat-square) ![AppVersion: 3.11.0](https://img.shields.io/badge/AppVersion-3.11.0-informational?style=flat-square)
+![Version: 4.5.0](https://img.shields.io/badge/Version-4.5.0-informational?style=flat-square) ![AppVersion: 3.12.0](https://img.shields.io/badge/AppVersion-3.12.0-informational?style=flat-square)
 
 Kubernetes operator for Fluent Bit and Fluentd—define collectors, pipelines, and outputs as custom resources.
 
@@ -28,7 +28,7 @@ Kubernetes operator for Fluent Bit and Fluentd—define collectors, pipelines, a
 To install the chart using the recommended OCI method you can use the following command.
 
 ```shell
-helm upgrade --install fluent-operator oci://ghcr.io/fluent/helm-charts/fluent-operator --version 4.4.0
+helm upgrade --install fluent-operator oci://ghcr.io/fluent/helm-charts/fluent-operator --version 4.5.0
 ```
 
 #### Verification
@@ -36,7 +36,7 @@ helm upgrade --install fluent-operator oci://ghcr.io/fluent/helm-charts/fluent-o
 As the OCI chart release is signed by [Cosign](https://github.com/sigstore/cosign) you can verify the chart before installing it by running the following command.
 
 ```shell
-cosign verify --certificate-oidc-issuer https://token.actions.githubusercontent.com --certificate-identity-regexp 'https://github\.com/action-stars/helm-workflows/\.github/workflows/release\.yaml@.+' --certificate-github-workflow-repository fluent/helm-charts --certificate-github-workflow-name Release ghcr.io/fluent/helm-charts/fluent-operator:4.4.0
+cosign verify --certificate-oidc-issuer https://token.actions.githubusercontent.com --certificate-identity-regexp 'https://github\.com/action-stars/helm-workflows/\.github/workflows/release\.yaml@.+' --certificate-github-workflow-repository fluent/helm-charts --certificate-github-workflow-name Release ghcr.io/fluent/helm-charts/fluent-operator:4.5.0
 ```
 
 ### Non-OCI Repository
@@ -45,7 +45,7 @@ Alternatively you can use the legacy non-OCI method via the following commands.
 
 ```shell
 helm repo add fluent https://fluent.github.io/helm-charts/
-helm upgrade --install fluent-operator fluent/fluent-operator --version 4.4.0
+helm upgrade --install fluent-operator fluent/fluent-operator --version 4.5.0
 ```
 
 ## Values
@@ -54,7 +54,7 @@ helm upgrade --install fluent-operator fluent/fluent-operator --version 4.4.0
 |-----|------|---------|-------------|
 | Kubernetes | bool | `true` | Deploy default Fluent Bit pipeline to collect Kubernetes logs. See https://github.com/fluent/fluent-operator/tree/master/manifests/logging-stack |
 | containerRuntime | string | `"containerd"` | Container runtime used by your Kubernetes cluster. Supported values: containerd, crio, docker |
-| fluentbit | object | `{"additionalVolumes":[],"additionalVolumesMounts":[],"affinity":{"nodeAffinity":{"requiredDuringSchedulingIgnoredDuringExecution":{"nodeSelectorTerms":[{"matchExpressions":[{"key":"node-role.kubernetes.io/edge","operator":"DoesNotExist"}]}]}}},"annotations":{},"args":[],"command":[],"disableLogVolumes":false,"enable":true,"envVars":[],"filter":{"containerd":{"enable":true},"kubernetes":{"annotations":false,"enable":true,"labels":false},"multiline":{"buffer":false,"emitterMemBufLimit":120,"emitterType":"memory","enable":false,"flushMs":2000,"keyContent":"log","parsers":["go","python","java"]},"systemd":{"enable":true}},"hostNetwork":false,"image":{"registry":"ghcr.io","repository":"fluent/fluent-operator/fluent-bit","tag":"5.1.5"},"imagePullSecrets":[],"initContainers":[],"input":{"fluentBitMetrics":{},"nodeExporterMetrics":{},"systemd":{"enable":true,"includeKubelet":true,"path":"/var/log/journal","pauseOnChunksOverlimit":"off","storageType":"memory","stripUnderscores":"off","systemdFilter":{"enable":true,"filters":[]}},"tail":{"bufferChunkSize":"","bufferMaxSize":"","enable":true,"memBufLimit":"100MB","path":"/var/log/containers/*.log","pauseOnChunksOverlimit":"off","readFromHead":false,"refreshIntervalSeconds":10,"skipEmptyLines":true,"skipLongLines":true,"storageType":"memory"}},"kubeedge":{"enable":false,"prometheusRemoteWrite":{"host":"<cloud-prometheus-service-host>","port":"<cloud-prometheus-service-port>"}},"labels":{},"livenessProbe":{"enabled":true,"failureThreshold":8,"httpGet":{"path":"/","port":2020},"initialDelaySeconds":10,"periodSeconds":10,"successThreshold":1,"timeoutSeconds":15},"logLevel":"","metadata":{"annotations":{}},"namespaceClusterFbCfg":"","namespaceFluentBitCfgSelector":{},"namespaceOverride":"","nodeSelector":{},"output":{"es":{"bufferSize":"20MB","enable":false,"host":"<Elasticsearch url like elasticsearch-logging-data.kubesphere-logging-system.svc>","logstashPrefix":"ks-logstash-log","port":9200,"traceError":true},"kafka":{"brokers":"<kafka broker list like xxx.xxx.xxx.xxx:9092,yyy.yyy.yyy.yyy:9092>","enable":false,"logLevel":"info","topics":"ks-log"},"loki":{"enable":false,"host":"127.0.0.1","httpPassword":"mypass","httpUser":"myuser","logLevel":"info","port":3100,"retryLimit":"no_limits","tenantID":""},"opensearch":{},"opentelemetry":{},"prometheusMetricsExporter":{},"stackdriver":{},"stdout":{"enable":false}},"parsers":{"javaMultiline":{"enable":false}},"podSecurityContext":{},"ports":[],"positionDB":{"hostPath":{"path":"/var/lib/fluent-bit/"}},"priorityClassName":"","rbacRules":{},"resources":{"limits":{"cpu":"500m","memory":"200Mi"},"requests":{"cpu":"10m","memory":"25Mi"}},"schedulerName":"","secrets":[],"securityContext":{},"service":null,"serviceAccountAnnotations":{},"serviceMonitor":{"enable":false,"interval":"30s","metricRelabelings":[],"path":"/api/v2/metrics/prometheus","relabelings":[],"scrapeTimeout":"10s","secure":false,"tlsConfig":{}},"tolerations":[{"operator":"Exists"}]}` | Fluent Bit configuration |
+| fluentbit | object | `{"additionalVolumes":[],"additionalVolumesMounts":[],"affinity":{"nodeAffinity":{"requiredDuringSchedulingIgnoredDuringExecution":{"nodeSelectorTerms":[{"matchExpressions":[{"key":"node-role.kubernetes.io/edge","operator":"DoesNotExist"}]}]}}},"annotations":{},"args":[],"command":[],"disableLogVolumes":false,"enable":true,"envVars":[],"filter":{"containerd":{"enable":true},"kubernetes":{"annotations":false,"enable":true,"labels":false},"multiline":{"buffer":false,"emitterMemBufLimit":120,"emitterType":"memory","enable":false,"flushMs":2000,"keyContent":"log","parsers":["go","python","java"]},"systemd":{"enable":true}},"hostNetwork":false,"image":{"registry":"ghcr.io","repository":"fluent/fluent-operator/fluent-bit","tag":"5.2.1"},"imagePullSecrets":[],"initContainers":[],"input":{"fluentBitMetrics":{},"nodeExporterMetrics":{},"systemd":{"enable":true,"includeKubelet":true,"path":"/var/log/journal","pauseOnChunksOverlimit":"off","storageType":"memory","stripUnderscores":"off","systemdFilter":{"enable":true,"filters":[]}},"tail":{"bufferChunkSize":"","bufferMaxSize":"","enable":true,"memBufLimit":"100MB","path":"/var/log/containers/*.log","pauseOnChunksOverlimit":"off","readFromHead":false,"refreshIntervalSeconds":10,"skipEmptyLines":true,"skipLongLines":true,"storageType":"memory"}},"kubeedge":{"enable":false,"prometheusRemoteWrite":{"host":"<cloud-prometheus-service-host>","port":"<cloud-prometheus-service-port>"}},"labels":{},"livenessProbe":{"enabled":true,"failureThreshold":8,"httpGet":{"path":"/","port":2020},"initialDelaySeconds":10,"periodSeconds":10,"successThreshold":1,"timeoutSeconds":15},"logLevel":"","metadata":{"annotations":{}},"namespaceClusterFbCfg":"","namespaceFluentBitCfgSelector":{},"namespaceOverride":"","nodeSelector":{},"output":{"es":{"bufferSize":"20MB","enable":false,"host":"<Elasticsearch url like elasticsearch-logging-data.kubesphere-logging-system.svc>","logstashPrefix":"ks-logstash-log","port":9200,"traceError":true},"kafka":{"brokers":"<kafka broker list like xxx.xxx.xxx.xxx:9092,yyy.yyy.yyy.yyy:9092>","enable":false,"logLevel":"info","topics":"ks-log"},"loki":{"enable":false,"host":"127.0.0.1","logLevel":"info","port":3100,"retryLimit":"no_limits"},"opensearch":{},"opentelemetry":{},"prometheusMetricsExporter":{},"stackdriver":{},"stdout":{"enable":false}},"parsers":{"javaMultiline":{"enable":false}},"podSecurityContext":{},"ports":[],"positionDB":{"hostPath":{"path":"/var/lib/fluent-bit/"}},"priorityClassName":"","rbacRules":{},"resources":{"limits":{"cpu":"500m","memory":"200Mi"},"requests":{"cpu":"10m","memory":"25Mi"}},"schedulerName":"","secrets":[],"securityContext":{},"service":null,"serviceAccountAnnotations":{},"serviceAccountName":"","serviceMonitor":{"enable":false,"interval":"30s","metricRelabelings":[],"path":"/api/v2/metrics/prometheus","relabelings":[],"scrapeTimeout":"10s","secure":false,"tlsConfig":{}},"tolerations":[{"operator":"Exists"}]}` | Fluent Bit configuration |
 | fluentbit.additionalVolumes | list | `[]` | Additional volumes that can be mounted by containers belonging to the pod |
 | fluentbit.additionalVolumesMounts | list | `[]` | Additional volume mounts to mount into the container's filesystem |
 | fluentbit.affinity | object | `{"nodeAffinity":{"requiredDuringSchedulingIgnoredDuringExecution":{"nodeSelectorTerms":[{"matchExpressions":[{"key":"node-role.kubernetes.io/edge","operator":"DoesNotExist"}]}]}}}` | Affinity configuration for Fluent Bit pods Ref: https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#affinity-and-anti-affinity |
@@ -80,7 +80,7 @@ helm upgrade --install fluent-operator fluent/fluent-operator --version 4.4.0
 | fluentbit.hostNetwork | bool | `false` | Use host network for Fluent Bit DaemonSet |
 | fluentbit.image.registry | string | `"ghcr.io"` | Fluent Bit image registry |
 | fluentbit.image.repository | string | `"fluent/fluent-operator/fluent-bit"` | Fluent Bit image repository |
-| fluentbit.image.tag | string | `"5.1.5"` | Fluent Bit image tag renovate: datasource=docker depName=ghcr.io/fluent/fluent-operator/fluent-bit |
+| fluentbit.image.tag | string | `"5.2.1"` | Fluent Bit image tag renovate: datasource=docker depName=ghcr.io/fluent/fluent-operator/fluent-bit |
 | fluentbit.imagePullSecrets | list | `[]` | Image pull secrets for Fluent Bit Ref: https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/ |
 | fluentbit.initContainers | list | `[]` | Init containers for Fluent Bit pods Ref: https://kubernetes.io/docs/concepts/workloads/pods/init-containers/ |
 | fluentbit.input | object | `{"fluentBitMetrics":{},"nodeExporterMetrics":{},"systemd":{"enable":true,"includeKubelet":true,"path":"/var/log/journal","pauseOnChunksOverlimit":"off","storageType":"memory","stripUnderscores":"off","systemdFilter":{"enable":true,"filters":[]}},"tail":{"bufferChunkSize":"","bufferMaxSize":"","enable":true,"memBufLimit":"100MB","path":"/var/log/containers/*.log","pauseOnChunksOverlimit":"off","readFromHead":false,"refreshIntervalSeconds":10,"skipEmptyLines":true,"skipLongLines":true,"storageType":"memory"}}` | Configure the format of the config file to either classic or yaml. Default to classic when this value is not set configFileFormat: yaml Set a limit of memory that Tail plugin can use when appending data to the Engine. You can find more details here: https://docs.fluentbit.io/manual/pipeline/inputs/tail#config If the limit is reach, it will be paused; when the data is flushed it resumes. if the inbound traffic is less than 2.4Mbps, setting memBufLimit to 5MB is enough if the inbound traffic is less than 4.0Mbps, setting memBufLimit to 10MB is enough if the inbound traffic is less than 13.64Mbps, setting memBufLimit to 50MB is enough |
@@ -133,12 +133,9 @@ helm upgrade --install fluent-operator fluent/fluent-operator --version 4.4.0
 | fluentbit.output.kafka.topics | string | `"ks-log"` | Kafka topics |
 | fluentbit.output.loki.enable | bool | `false` | Enable Loki output |
 | fluentbit.output.loki.host | string | `"127.0.0.1"` | Loki host |
-| fluentbit.output.loki.httpPassword | string | `"mypass"` | HTTP basic auth password for Loki |
-| fluentbit.output.loki.httpUser | string | `"myuser"` | HTTP basic auth username for Loki |
 | fluentbit.output.loki.logLevel | string | `"info"` | Log level for Loki output |
 | fluentbit.output.loki.port | int | `3100` | Loki port |
 | fluentbit.output.loki.retryLimit | string | `"no_limits"` | Retry limit for Loki output |
-| fluentbit.output.loki.tenantID | string | `""` | Tenant ID for Loki |
 | fluentbit.output.opensearch | object | `{}` | OpenSearch output configuration |
 | fluentbit.output.opentelemetry | object | `{}` | OpenTelemetry output configuration |
 | fluentbit.output.prometheusMetricsExporter | object | `{}` | Prometheus metrics exporter configuration Uncomment the following section to enable Prometheus metrics exporter. |
@@ -155,6 +152,7 @@ helm upgrade --install fluent-operator fluent/fluent-operator --version 4.4.0
 | fluentbit.secrets | list | `[]` | Secrets to mount in Fluent Bit pods |
 | fluentbit.securityContext | object | `{}` | Security context for Fluent Bit container Ref: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/ |
 | fluentbit.serviceAccountAnnotations | object | `{}` | Additional custom annotations for Fluent Bit ServiceAccount |
+| fluentbit.serviceAccountName | string | `""` | Name of an existing ServiceAccount, in the FluentBit namespace, for the Fluent Bit pods. When set, the operator doesn't create one and serviceAccountAnnotations is ignored. |
 | fluentbit.serviceMonitor.enable | bool | `false` | Enable Prometheus ServiceMonitor for Fluent Bit |
 | fluentbit.serviceMonitor.interval | string | `"30s"` | Scrape interval |
 | fluentbit.serviceMonitor.metricRelabelings | list | `[]` | Metric relabeling configs for ServiceMonitor |
@@ -164,12 +162,13 @@ helm upgrade --install fluent-operator fluent/fluent-operator --version 4.4.0
 | fluentbit.serviceMonitor.secure | bool | `false` | Use HTTPS for scraping |
 | fluentbit.serviceMonitor.tlsConfig | object | `{}` | TLS configuration for ServiceMonitor |
 | fluentbit.tolerations | list | `[{"operator":"Exists"}]` | Node tolerations for Fluent Bit pods Ref: https://kubernetes.io/docs/concepts/configuration/assign-pod-node/ |
-| fluentd | object | `{"enable":false,"envVars":[],"extras":{},"forward":{"port":24224,"retainMetadataInForwardMode":null},"image":{"registry":"ghcr.io","repository":"fluent/fluent-operator/fluentd","tag":"v1.19.2"},"imagePullSecrets":[],"logLevel":"","mode":"collector","name":"fluentd","output":{"es":{"buffer":{"enable":false,"path":"/buffers/es","type":"file"},"enable":false,"host":"elasticsearch-logging-data.kubesphere-logging-system.svc","logstashPrefix":"ks-logstash-log","port":9200},"kafka":{"brokers":"my-cluster-kafka-bootstrap.default.svc:9091,my-cluster-kafka-bootstrap.default.svc:9092,my-cluster-kafka-bootstrap.default.svc:9093","buffer":{"enable":false,"path":"/buffers/kafka","type":"file"},"enable":false,"topicKey":"kubernetes_ns"},"opensearch":{}},"podSecurityContext":{},"port":24224,"priorityClassName":"","replicas":1,"resources":{"limits":{"cpu":"500m","memory":"500Mi"},"requests":{"cpu":"100m","memory":"128Mi"}},"schedulerName":"","securityContext":{},"watchedNamespaces":["kube-system","default"]}` | Fluentd configuration |
+| fluentd | object | `{"enable":false,"envVars":[],"extras":{},"forward":{"port":24224,"retainMetadataInForwardMode":null,"totalLimitSize":""},"image":{"registry":"ghcr.io","repository":"fluent/fluent-operator/fluentd","tag":"v1.19.2"},"imagePullSecrets":[],"logLevel":"","mode":"collector","name":"fluentd","output":{"es":{"buffer":{"enable":false,"path":"/buffers/es","type":"file"},"enable":false,"host":"elasticsearch-logging-data.kubesphere-logging-system.svc","logstashPrefix":"ks-logstash-log","port":9200},"kafka":{"brokers":"my-cluster-kafka-bootstrap.default.svc:9091,my-cluster-kafka-bootstrap.default.svc:9092,my-cluster-kafka-bootstrap.default.svc:9093","buffer":{"enable":false,"path":"/buffers/kafka","type":"file"},"enable":false,"topicKey":"kubernetes_ns"},"opensearch":{}},"podSecurityContext":{},"port":24224,"priorityClassName":"","replicas":1,"resources":{"limits":{"cpu":"500m","memory":"500Mi"},"requests":{"cpu":"100m","memory":"128Mi"}},"schedulerName":"","securityContext":{},"watchedNamespaces":["kube-system","default"]}` | Fluentd configuration |
 | fluentd.enable | bool | `false` | Enable Fluentd deployment |
 | fluentd.envVars | list | `[]` | Environment variables that can be passed to Fluentd pods |
 | fluentd.extras | object | `{}` | Extra configuration for Fluentd |
 | fluentd.forward.port | int | `24224` | Forward input port |
 | fluentd.forward.retainMetadataInForwardMode | string | `nil` | Retain metadata when forwarding in forward mode. Set to false for Fluentd compatibility with Fluent Bit v5.0.5+. |
+| fluentd.forward.totalLimitSize | string | `""` | Limit the size of the Fluent Bit filesystem buffer for the forward output, e.g. "5G". Only applies to inputs that use filesystem storage. Empty means no limit. |
 | fluentd.image.registry | string | `"ghcr.io"` | Fluentd image registry |
 | fluentd.image.repository | string | `"fluent/fluent-operator/fluentd"` | Fluentd image repository |
 | fluentd.image.tag | string | `"v1.19.2"` | Fluentd image tag |

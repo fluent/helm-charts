@@ -390,6 +390,77 @@ spec:
                 - customerID
                 - sharedKey
                 type: object
+              azureLogsIngestion:
+                description: AzureLogsIngestion defines AzureLogsIngestion Output
+                  Configuration
+                properties:
+                  clientID:
+                    description: Azure Active Directory application (client) ID
+                    type: string
+                  clientSecret:
+                    description: Azure Active Directory application client secret
+                    properties:
+                      valueFrom:
+                        description: ValueSource defines how to find a value's key.
+                        properties:
+                          secretKeyRef:
+                            description: Selects a key of a secret in the pod's namespace
+                            properties:
+                              key:
+                                description: The key of the secret to select from.  Must
+                                  be a valid secret key.
+                                type: string
+                              name:
+                                default: ""
+                                description: |-
+                                  Name of the referent.
+                                  This field is effectively required, but due to backwards compatibility is
+                                  allowed to be empty. Instances of this type with an empty value here are
+                                  almost certainly wrong.
+                                  More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+                                type: string
+                              optional:
+                                description: Specify whether the Secret or its key
+                                  must be defined
+                                type: boolean
+                            required:
+                            - key
+                            type: object
+                            x-kubernetes-map-type: atomic
+                        type: object
+                    type: object
+                  compress:
+                    description: Enable gzip compression of the request body.
+                    type: boolean
+                  dceURL:
+                    description: Data Collection Endpoint (DCE) URL
+                    type: string
+                  dcrID:
+                    description: Data Collection Rule (DCR) immutable ID
+                    type: string
+                  tableName:
+                    description: Name of the destination table the records are ingested
+                      into
+                    type: string
+                  tenantID:
+                    description: Azure Active Directory tenant ID
+                    type: string
+                  timeGenerated:
+                    description: If set, overrides the timeKey value with the `time-generated-field`
+                      HTTP header value.
+                    type: boolean
+                  timeKey:
+                    description: Specify the name of the key where the timestamp is
+                      stored.
+                    type: string
+                required:
+                - clientID
+                - clientSecret
+                - dceURL
+                - dcrID
+                - tableName
+                - tenantID
+                type: object
               cloudWatch:
                 description: CloudWatch defines CloudWatch Output Configuration
                 properties:
@@ -1043,6 +1114,10 @@ spec:
                     description: The character to separate each pair. Applicable only
                       if format is ltsv.
                     type: string
+                  mkdir:
+                    description: Recursively create the output directory if it does
+                      not exist. The directories are created with permissions 0755.
+                    type: boolean
                   path:
                     description: Absolute directory path to store files. If not set,
                       Fluent Bit will write the files on it's own positioned directory.
@@ -1141,6 +1216,13 @@ spec:
               forward:
                 description: Forward defines Forward Output configuration.
                 properties:
+                  compress:
+                    description: |-
+                      Set to gzip to enable gzip compression. Incompatible with timeAsInteger set to true and with tags
+                      set dynamically using the Rewrite Tag filter. Requires Fluentd server v0.14.7 or later.
+                    enum:
+                    - gzip
+                    type: string
                   emptySharedKey:
                     description: Use this option to connect to Fluentd with a zero-length
                       secret.
@@ -1379,6 +1461,10 @@ spec:
                         description: Hostname to be used for TLS SNI extension
                         type: string
                     type: object
+                  totalLimitSize:
+                    description: Limit the maximum number of Chunks in the filesystem
+                      for the current output logical destination.
+                    type: string
                   username:
                     description: Specify the username to present to a Fluentd server
                       that enables user_auth.
@@ -2292,6 +2378,44 @@ spec:
                       type: string
                     description: '{property} can be any librdkafka properties'
                     type: object
+                  rdkafkaSecrets:
+                    additionalProperties:
+                      description: Secret defines the key of a value.
+                      properties:
+                        valueFrom:
+                          description: ValueSource defines how to find a value's key.
+                          properties:
+                            secretKeyRef:
+                              description: Selects a key of a secret in the pod's
+                                namespace
+                              properties:
+                                key:
+                                  description: The key of the secret to select from.  Must
+                                    be a valid secret key.
+                                  type: string
+                                name:
+                                  default: ""
+                                  description: |-
+                                    Name of the referent.
+                                    This field is effectively required, but due to backwards compatibility is
+                                    allowed to be empty. Instances of this type with an empty value here are
+                                    almost certainly wrong.
+                                    More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+                                  type: string
+                                optional:
+                                  description: Specify whether the Secret or its key
+                                    must be defined
+                                  type: boolean
+                              required:
+                              - key
+                              type: object
+                              x-kubernetes-map-type: atomic
+                          type: object
+                      type: object
+                    description: |-
+                      Librdkafka properties whose values are read from a Secret, for example sasl.username or sasl.password.
+                      A property set in both rdkafka and rdkafkaSecrets takes its value from rdkafkaSecrets.
+                    type: object
                   timestampFormat:
                     description: iso8601 or double
                     type: string
@@ -2652,8 +2776,9 @@ spec:
                     type: object
                   structuredMetadataKeys:
                     description: |-
-                      Optional list of record keys that will be placed as structured metadata.
-                      This allows using record accessor patterns (e.g. $kubernetes['pod_name']) to reference record keys.
+                      Optional list of record keys whose values are maps, written as structured_metadata_map_keys.
+                      Every key/value pair of those maps is added as structured metadata (e.g. $kubernetes['labels']).
+                      Requires Fluent Bit 4.0+.
                     items:
                       type: string
                     type: array

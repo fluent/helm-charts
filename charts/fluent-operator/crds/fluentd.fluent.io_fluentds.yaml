@@ -955,7 +955,8 @@ spec:
               annotations:
                 additionalProperties:
                   type: string
-                description: Annotations to add to each Fluentd pod.
+                description: Annotations to add to the StatefulSet or DaemonSet and
+                  its pods.
                 type: object
               args:
                 description: Fluentd Watcher command line arguments.
@@ -2613,6 +2614,69 @@ spec:
                             metrics as records.
                           type: string
                       type: object
+                    prometheus:
+                      description: prometheus plugin, serves the metrics endpoint
+                      properties:
+                        aggregatedMetricsPath:
+                          description: The HTTP path of the endpoint that aggregates
+                            the metrics of all workers. Defaults to /aggregated_metrics.
+                          type: string
+                        bind:
+                          description: The bind address to listen to. Defaults to
+                            127.0.0.1, so set it to 0.0.0.0 to scrape from outside
+                            the pod.
+                          type: string
+                        contentEncoding:
+                          description: The encoding of the exposed metrics.
+                          enum:
+                          - identity
+                          - gzip
+                          type: string
+                        metricsPath:
+                          description: The HTTP path of the metrics endpoint. Defaults
+                            to /metrics.
+                          type: string
+                        port:
+                          description: |-
+                            The port to listen to. Defaults to 24231. Use 2021 to serve the metrics on the "metrics" port
+                            that the operator already exposes on the Fluentd pods.
+                          format: int64
+                          type: integer
+                      type: object
+                    prometheusMonitor:
+                      description: prometheus_monitor plugin, collects buffer and
+                        retry metrics
+                      properties:
+                        interval:
+                          description: The interval in seconds between metric updates.
+                            Defaults to 5.
+                          format: int32
+                          type: integer
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Additional labels added to the metrics.
+                          type: object
+                      type: object
+                    prometheusOutputMonitor:
+                      description: prometheus_output_monitor plugin, collects output
+                        plugin metrics
+                      properties:
+                        gaugeAll:
+                          description: Whether to expose the counters as gauges. Defaults
+                            to true.
+                          type: boolean
+                        interval:
+                          description: The interval in seconds between metric updates.
+                            Defaults to 5.
+                          format: int32
+                          type: integer
+                        labels:
+                          additionalProperties:
+                            type: string
+                          description: Additional labels added to the metrics.
+                          type: object
+                      type: object
                     sample:
                       description: in_sample plugin
                       properties:
@@ -3169,6 +3233,75 @@ spec:
                   type: string
                 description: NodeSelector
                 type: object
+              podDisruptionBudget:
+                description: |-
+                  PodDisruptionBudget for the Fluentd pods, created and kept in sync by the operator.
+                  Applicable when the mode is "collector", and will be ignored when the mode is "agent"
+                properties:
+                  maxUnavailable:
+                    anyOf:
+                    - type: integer
+                    - type: string
+                    description: Number or percentage of Fluentd pods that can be
+                      unavailable.
+                    x-kubernetes-int-or-string: true
+                  minAvailable:
+                    anyOf:
+                    - type: integer
+                    - type: string
+                    description: Number or percentage of Fluentd pods that must stay
+                      available.
+                    x-kubernetes-int-or-string: true
+                type: object
+                x-kubernetes-validations:
+                - message: set exactly one of minAvailable and maxUnavailable
+                  rule: has(self.minAvailable) != has(self.maxUnavailable)
+              ports:
+                description: |-
+                  Ports represents additional ports of the fluentd container, also exposed by the fluentd service.
+                  Use it for inputs whose ports the operator doesn't know about, such as customPlugin sources.
+                  Every port needs a name, because a service with several ports requires named ports. Don't
+                  repeat the port and protocol of a forward or http input, which the service already exposes.
+                items:
+                  description: ContainerPort represents a network port in a single
+                    container.
+                  properties:
+                    containerPort:
+                      description: |-
+                        Number of port to expose on the pod's IP address.
+                        This must be a valid port number, 0 < x < 65536.
+                      format: int32
+                      type: integer
+                    hostIP:
+                      description: What host IP to bind the external port to.
+                      type: string
+                    hostPort:
+                      description: |-
+                        Number of port to expose on the host.
+                        If specified, this must be a valid port number, 0 < x < 65536.
+                        If HostNetwork is specified, this must match ContainerPort.
+                        Most containers do not need this.
+                      format: int32
+                      type: integer
+                    name:
+                      description: |-
+                        If specified, this must be an IANA_SVC_NAME and unique within the pod. Each
+                        named port in a pod must have a unique name. Name for the port that can be
+                        referred to by services.
+                      type: string
+                    protocol:
+                      default: TCP
+                      description: |-
+                        Protocol for port. Must be UDP, TCP, or SCTP.
+                        Defaults to "TCP".
+                      type: string
+                  required:
+                  - containerPort
+                  type: object
+                type: array
+                x-kubernetes-validations:
+                - message: every port needs a name
+                  rule: self.all(p, has(p.name) && p.name != '')
               positionDB:
                 description: |-
                   Storage for position db. You will use it if tail input is enabled.

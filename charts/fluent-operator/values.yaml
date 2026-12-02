@@ -194,7 +194,7 @@ fluentbit:
     repository: fluent/fluent-operator/fluent-bit
     # -- Fluent Bit image tag
     # renovate: datasource=docker depName=ghcr.io/fluent/fluent-operator/fluent-bit
-    tag: "5.1.5"
+    tag: "5.2.1"
 
   # -- Fluent Bit resource requests and limits. You can adjust it based on the log volume.
   # If you do want to specify resources, adjust them as necessary
@@ -219,6 +219,10 @@ fluentbit:
 
   # -- Additional custom annotations for Fluent Bit ServiceAccount
   serviceAccountAnnotations: {}
+
+  # -- Name of an existing ServiceAccount, in the FluentBit namespace, for the Fluent Bit pods. When set, the operator doesn't create one
+  # and serviceAccountAnnotations is ignored.
+  serviceAccountName: ""
 
   # -- Specify storage for position db. You will use it if tail input is enabled.
   # Ref: https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.31/#volumesource-v1-core
@@ -477,13 +481,12 @@ fluentbit:
       host: 127.0.0.1
       # -- Loki port
       port: 3100
+      # By default no basic auth and no tenant ID are sent. They are left unset here on purpose:
+      # a default string would make Helm warn when you give a secret reference below instead.
       # Either, give http{User,Password},tenantID string values specifying them directly
-      # -- HTTP basic auth username for Loki
-      httpUser: myuser
-      # -- HTTP basic auth password for Loki
-      httpPassword: mypass
-      # -- Tenant ID for Loki
-      tenantID: ""
+      # httpUser: myuser
+      # httpPassword: mypass
+      # tenantID: mytenant
       # Or give {http{User,Password},tenantID} as reference to secrets that you have manually installed into your kubernetes cluster
       # httpUser:
       #   valueFrom:
@@ -640,6 +643,9 @@ fluentd:
     # -- Retain metadata when forwarding in forward mode.
     # Set to false for Fluentd compatibility with Fluent Bit v5.0.5+.
     retainMetadataInForwardMode: ~
+    # -- Limit the size of the Fluent Bit filesystem buffer for the forward output, e.g. "5G".
+    # Only applies to inputs that use filesystem storage. Empty means no limit.
+    totalLimitSize: ""
   # -- Namespaces to watch for Fluentd resources
   watchedNamespaces:
     - kube-system
@@ -687,6 +693,7 @@ fluentd:
       port: 9200
       # -- Logstash prefix for Elasticsearch indices
       logstashPrefix: ks-logstash-log
+      # logstashFormat: true
       buffer:
         # -- Enable buffer for Elasticsearch output
         enable: false

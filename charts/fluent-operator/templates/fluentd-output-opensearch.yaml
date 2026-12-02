@@ -14,12 +14,14 @@ spec:
         host: {{ .host | quote }}
         port: {{ .port }}
         scheme: {{ .scheme | quote }}
-        logstashFormat: true
+        logstashFormat: {{ dig "logstashFormat" true . }}
         logstashPrefix: {{ .logstashPrefix | quote }}
+      {{- if and .buffer .buffer.enable }}
       {{- with .buffer }}
       buffer:
-        type: {{ .buffer.type | quote }}
-        path: {{ .buffer.path | quote }}
+        type: {{ .type | quote }}
+        path: {{ .path | quote }}
+      {{- end }}
       {{- end }}
 {{- end }}
 {{- end }}
