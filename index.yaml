@@ -8237,6 +8237,72 @@ entries:
   fluent-operator-fluent-bit-crds:
   - annotations:
       artifacthub.io/changes: |-
+        - kind: added
+          description: "Add the geoip2 filter (#2147)."
+        - kind: added
+          description: "Add the kafka input (#2143)."
+        - kind: added
+          description: "Add the prometheus_remote_write input (#2145)."
+        - kind: added
+          description: "Add the type_converter filter (#2132)."
+        - kind: added
+          description: "Let a ClusterFilter run after the namespaced Filters (#2121)."
+        - kind: added
+          description: "Add the sysinfo filter (#2134)."
+        - kind: added
+          description: "Add totalLimitSize to the forward output (#2127)."
+        - kind: added
+          description: "Add serviceAccountName to run Fluent Bit as an existing ServiceAccount (#2120)."
+        - kind: added
+          description: "Let a ClusterFilter name the namespace of its Lua script ConfigMap (#2108)."
+        - kind: added
+          description: "Add keyNotExists to the modify filter conditions (#2111)."
+        - kind: added
+          description: "Add the mkdir option to the file output (#2097)."
+        - kind: added
+          description: "Add the azure_logs_ingestion output (#2107)."
+        - kind: added
+          description: "Read Kafka output rdkafka properties from secrets (#2096)."
+        - kind: added
+          description: "Make the namespace routing rewrite_tag key configurable (#2088)."
+        - kind: added
+          description: "Add flush interval options to the log_to_metrics filter (#2084)."
+        - kind: added
+          description: "Add compress option to the forward output (#2083)."
+        - kind: fixed
+          description: "Render structuredMetadataKeys of the Loki output as structured_metadata_map_keys (#2150)."
+        - kind: fixed
+          description: "Set the pod annotations on the DaemonSet too (#2112)."
+    apiVersion: v2
+    appVersion: 3.12.0
+    created: "2026-12-02T15:08:11.344578295Z"
+    description: Custom Resource Definitions (CRDs) for Fluent Bit. Provides full
+      Helm lifecycle management for all Fluent Bit CRDs used by Fluent Operator.
+    digest: d567f4e16a414fd6095d428c615be82a6e3fc77baeccea77bcfafc5bfc654e3c
+    home: https://github.com/fluent/fluent-operator
+    icon: https://raw.githubusercontent.com/fluent/fluent-operator/master/docs/images/fluent-operator-icon.svg
+    keywords:
+    - logging
+    - fluent-bit
+    - fluent-operator
+    - crds
+    maintainers:
+    - email: dehaocheng@kubesphere.io
+      name: wenchajun
+    - email: marco.franssen@gmail.com
+      name: marcofranssen
+      url: https://marcofranssen.nl
+    - email: joshbaird@gmail.com
+      name: joshuabaird
+    name: fluent-operator-fluent-bit-crds
+    sources:
+    - https://github.com/fluent/fluent-operator/tree/master/charts/fluent-operator-fluent-bit-crds
+    type: application
+    urls:
+    - https://github.com/fluent/helm-charts/releases/download/fluent-operator-fluent-bit-crds-4.5.0/fluent-operator-fluent-bit-crds-4.5.0.tgz
+    version: 4.5.0
+  - annotations:
+      artifacthub.io/changes: |-
         - kind: changed
           description: "Updated Output CRDs with autoExtractTimestamp (Splunk) and workers (HTTP) fields (#2063, #2076)."
         - kind: changed
@@ -9381,4 +9447,4 @@ entries:
     urls:
     - https://github.com/fluent/helm-charts/releases/download/fluentd-aggregator-1.0.0-beta.1/fluentd-aggregator-1.0.0-beta.1.tgz
     version: 1.0.0-beta.1
-generated: "2026-12-02T15:07:13.663650939Z"
+generated: "2026-12-02T15:08:11.344967596Z"
