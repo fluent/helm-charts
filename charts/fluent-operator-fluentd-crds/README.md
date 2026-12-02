@@ -8,7 +8,7 @@ Custom Resource Definitions (CRDs) for Fluentd. Provides full Helm lifecycle man
 
 ## Maintainers
 
-| Name | Email | Url |
+| Name | Email | URL |
 | ---- | ------ | --- |
 | wenchajun | <dehaocheng@kubesphere.io> |  |
 | marcofranssen | <marco.franssen@gmail.com> | <https://marcofranssen.nl> |

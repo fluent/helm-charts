@@ -8,7 +8,7 @@ Helm chart for Fluentd running as an aggregation StatefulSet and using the fluen
 
 ## Maintainers
 
-| Name | Email | Url |
+| Name | Email | URL |
 | ---- | ------ | --- |
 | stevehipwell | <steve.hipwell@gmail.com> |  |
 

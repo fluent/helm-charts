@@ -8,7 +8,7 @@ Helm chart for deploying Fluentd on Kubernetes. [Fluentd](https://www.fluentd.or
 
 ## Maintainers
 
-| Name | Email | Url |
+| Name | Email | URL |
 | ---- | ------ | --- |
 | edsiper | <eduardo@treasure-data.com> |  |
 

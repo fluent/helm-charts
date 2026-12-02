@@ -8,7 +8,7 @@ Helm chart for Fluent Bit running as a collector DaemonSet.
 
 ## Maintainers
 
-| Name | Email | Url |
+| Name | Email | URL |
 | ---- | ------ | --- |
 | stevehipwell | <steve.hipwell@gmail.com> | <https://github.com/stevehipwell> |
 
