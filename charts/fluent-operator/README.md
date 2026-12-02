@@ -11,7 +11,7 @@ Kubernetes operator for Fluent Bit and Fluentd—define collectors, pipelines, a
 
 ## Maintainers
 
-| Name | Email | Url |
+| Name | Email | URL |
 | ---- | ------ | --- |
 | wenchajun | <dehaocheng@kubesphere.io> |  |
 | marcofranssen | <marco.franssen@gmail.com> | <https://marcofranssen.nl> |

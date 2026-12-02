@@ -9,7 +9,7 @@
 
 ## Maintainers
 
-| Name | Email | Url |
+| Name | Email | URL |
 | ---- | ------ | --- |
 | edsiper | <eduardo@calyptia.com> |  |
 | naseemkullah | <naseem@transit.app> |  |

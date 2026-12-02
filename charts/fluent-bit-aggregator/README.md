@@ -8,7 +8,7 @@ Helm chart for Fluent Bit running as an aggregation stateful set.
 
 ## Maintainers
 
-| Name | Email | Url |
+| Name | Email | URL |
 | ---- | ------ | --- |
 | stevehipwell | <steve.hipwell@gmail.com> | <https://github.com/stevehipwell> |
 
