@@ -14,7 +14,7 @@ permissions: read-all
 jobs:
   workflow:
     name: Reusable Workflow
-    uses: action-stars/helm-workflows/.github/workflows/release.yaml@3afea1b7db14d9edfe9b0a916efec36fc580859e # v0.15.1
+    uses: action-stars/helm-workflows/.github/workflows/release.yaml@d5f91aab4a5c1e02ed0dc23305bfb1b8167159c7 # v0.16.0
     permissions:
       artifact-metadata: write
       attestations: write
