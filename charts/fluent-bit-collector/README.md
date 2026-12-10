@@ -70,7 +70,7 @@ helm upgrade --install fluent-bit-collector fluent/fluent-bit-collector --versio
 | extraVolumeMounts | list | `[]` | Extra volume mounts for the default container. |
 | extraVolumes | list | `[]` | Extra volumes for the pod. |
 | fullnameOverride | string | `nil` | Override the full name of the chart. |
-| hostVolumes | list | `[{"hostPath":{"path":"/etc/machine-id","type":"File"},"mountPath":"/etc/machine-id","name":"machine-id"},{"hostPath":{"path":"/var/log","type":"Directory"},"mountPath":"/var/log","name":"logs"}]` | Host volumes to read-only mount to the default container. |
+| hostVolumes | list | `[{"hostPath":{"path":"/var/log","type":"Directory"},"mountPath":"/var/log","name":"logs"}]` | Host volumes to read-only mount to the default container. The /var/log host volume is enabled by default. Add the machine-id volume below if it is required. |
 | hotReload.enabled | bool | `false` | If `true`, enable [hot-reload](https://docs.fluentbit.io/manual/administration/hot-reload) via a sidecar container. |
 | hotReload.extraWatchVolumes | list | `[]` | Extra volumes for the hot-reload sidecar container to watch. |
 | hotReload.image.digest | string | `nil` | Optional image digest for the hot-reload sidecar container. |
