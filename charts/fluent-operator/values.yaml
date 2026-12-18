@@ -344,7 +344,7 @@ fluentbit:
       bufferChunkSize: ""
       # -- Path to container logs
       path: "/var/log/containers/*.log"
-      # -- Commas separated, paths to exclude,
+      # Commas separated, paths to exclude,
       # ie "/var/log/containers/fluent*,*.zip"
       # excludePath: ""
       # -- Skip long lines in logs
@@ -529,19 +529,19 @@ fluentbit:
     stackdriver: {}
     # You can configure the stackdriver configuration here
 
+  # -- (object) Any valid Fluent Bit `[service]` field can be set here. Values are
+  # merged over the chart defaults (`parsersFile`, `httpServer`, and
+  # `logLevel` when `fluentbit.logLevel` is set), with the values below
+  # taking precedence on conflicts. The keys shown below are only common
+  # examples, not an exhaustive list. Note: overriding `parsersFile` or
+  # `httpServer` may break parser loading or the metrics/HTTP endpoint.
   service:
-    # -- Any valid Fluent Bit `[service]` field can be set here. Values are
-    # merged over the chart defaults (`parsersFile`, `httpServer`, and
-    # `logLevel` when `fluentbit.logLevel` is set), with the values below
-    # taking precedence on conflicts. The keys shown below are only common
-    # examples, not an exhaustive list. Note: overriding `parsersFile` or
-    # `httpServer` may break parser loading or the metrics/HTTP endpoint.
     # Scheduler configuration for retry wait times (supported in Fluent Bit >= 1.8.7)
-    # -- Scheduler base for exponential backoff (seconds)
+    # Scheduler base for exponential backoff (seconds)
     # schedulerBase: 5
-    # -- Scheduler cap for maximum retry time (seconds)
+    # Scheduler cap for maximum retry time (seconds)
     # schedulerCap: 2000
-    # -- Storage configuration for Fluent Bit buffering
+    # Storage configuration for Fluent Bit buffering
     # storage:
     #   path: "/host/fluent-bit-buffer/"
     #   backlogMemLimit: "50MB"
@@ -567,9 +567,9 @@ fluentbit:
       emitterType: memory
       # -- Flush interval in milliseconds
       flushMs: 2000
-      # -- Mode can be either "parser" or "partial_message"
+      # Mode can be either "parser" or "partial_message"
       # mode: parser
-      # -- Name for the emitter input instance which re-emits the completed records at the beginning of the pipeline
+      # Name for the emitter input instance which re-emits the completed records at the beginning of the pipeline
       # emitterName: my-emitter
       # -- Multiline parsers to use
       parsers:
@@ -664,8 +664,6 @@ fluentd:
   envVars: []
   #  - name: FOO
   #    value: "bar"
-  # -- Image pull secrets for Fluentd
-  # Ref: https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/
   # -- Pod security context for Fluentd pod
   # Ref: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
   podSecurityContext: {}
