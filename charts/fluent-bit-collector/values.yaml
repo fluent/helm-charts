@@ -181,17 +181,18 @@ dashboards:
   enabled: false
 
 # -- Host volumes to read-only mount to the default container.
+# The /var/log host volume is enabled by default. Add the machine-id volume below if it is required.
 hostVolumes:
-  - name: machine-id
-    hostPath:
-      path: /etc/machine-id
-      type: File
-    mountPath: /etc/machine-id
   - name: logs
     hostPath:
       path: /var/log
       type: Directory
     mountPath: /var/log
+  # - name: machine-id
+  #   hostPath:
+  #     path: /etc/machine-id
+  #     type: File
+  #   mountPath: /etc/machine-id
 
 kubeletEndpoint:
   # -- If `true`, the _Kubernetes_ filter will use _Kubelet_ as the API endpoint (**EXPERIMENTAL**).
