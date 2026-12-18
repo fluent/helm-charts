@@ -14,6 +14,7 @@ jobs:
     name: Reusable Workflow
     uses: action-stars/generic-workflows/.github/workflows/scorecard.yaml@a164e50464efebee15cf095b35ec411c55ca15ca # v0.13.0
     permissions:
+      contents: read
       id-token: write
       security-events: write
     with:

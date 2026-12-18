@@ -2,8 +2,8 @@ apiVersion: v2
 name: fluent-bit-aggregator
 description: Helm chart for Fluent Bit running as an aggregation stateful set.
 type: application
-version: 1.2.0
-appVersion: 5.2.1
+version: 1.2.1
+appVersion: 5.2.2
 keywords:
   - fluent
   - fluentd
