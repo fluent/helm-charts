@@ -6375,6 +6375,36 @@ entries:
       artifacthub.io/alternativeName: fluent-bit
       artifacthub.io/changes: |-
         - kind: changed
+          description: "Update Fluent Bit OCI image to v5.2.2."
+    apiVersion: v2
+    appVersion: 5.2.2
+    created: "2026-12-18T16:02:57.430557531Z"
+    description: Helm chart for Fluent Bit running as an aggregation stateful set.
+    digest: e1145c3b8c58708324418dbb818504a5a24c11747a0ef3f4440d639d27730941
+    home: https://fluentbit.io/
+    icon: https://raw.githubusercontent.com/fluent/helm-charts/main/charts/fluent-bit-aggregator/icon.png
+    keywords:
+    - fluent
+    - fluentd
+    - fluent bit
+    - logging
+    - aggregator
+    maintainers:
+    - email: steve.hipwell@gmail.com
+      name: stevehipwell
+      url: https://github.com/stevehipwell
+    name: fluent-bit-aggregator
+    sources:
+    - https://github.com/fluent/fluent-bit/
+    - https://github.com/fluent/helm-charts/
+    type: application
+    urls:
+    - https://github.com/fluent/helm-charts/releases/download/fluent-bit-aggregator-1.2.1/fluent-bit-aggregator-1.2.1.tgz
+    version: 1.2.1
+  - annotations:
+      artifacthub.io/alternativeName: fluent-bit
+      artifacthub.io/changes: |-
+        - kind: changed
           description: "Update Fluent Bit OCI image to v5.2.1."
     apiVersion: v2
     appVersion: 5.2.1
@@ -9518,4 +9548,4 @@ entries:
     urls:
     - https://github.com/fluent/helm-charts/releases/download/fluentd-aggregator-1.0.0-beta.1/fluentd-aggregator-1.0.0-beta.1.tgz
     version: 1.0.0-beta.1
-generated: "2026-12-18T16:02:05.269885507Z"
+generated: "2026-12-18T16:02:57.431667355Z"
