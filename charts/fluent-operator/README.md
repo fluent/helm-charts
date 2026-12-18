@@ -64,7 +64,6 @@ helm upgrade --install fluent-operator fluent/fluent-operator --version 4.5.0
 | fluentbit.disableLogVolumes | bool | `false` | Removes the hostPath mounts for varlibcontainers, varlogs and systemd |
 | fluentbit.enable | bool | `true` | Enable Fluent Bit deployment |
 | fluentbit.envVars | list | `[]` | Environment variables that can be passed to Fluent Bit pods |
-| fluentbit.filter | object | `{"containerd":{"enable":true},"kubernetes":{"annotations":false,"enable":true,"labels":false},"multiline":{"buffer":false,"emitterMemBufLimit":120,"emitterType":"memory","enable":false,"flushMs":2000,"keyContent":"log","parsers":["go","python","java"]},"systemd":{"enable":true}}` | Storage configuration for Fluent Bit buffering storage:   path: "/host/fluent-bit-buffer/"   backlogMemLimit: "50MB"   checksum: "off"   deleteIrrecoverableChunks: "on"   maxChunksUp: 128   metrics: "on"   sync: normal Configure the default filters in FluentBit. The `filter` will filter and parse the collected log information and output the logs into a uniform format. You can choose whether to turn this on or not. |
 | fluentbit.filter.containerd.enable | bool | `true` | Enable containerd log format converter filter |
 | fluentbit.filter.kubernetes.annotations | bool | `false` | Include Kubernetes annotations in logs |
 | fluentbit.filter.kubernetes.enable | bool | `true` | Enable Kubernetes metadata filter |
@@ -151,6 +150,7 @@ helm upgrade --install fluent-operator fluent/fluent-operator --version 4.5.0
 | fluentbit.schedulerName | string | `""` | Scheduler name for Fluent Bit pods |
 | fluentbit.secrets | list | `[]` | Secrets to mount in Fluent Bit pods |
 | fluentbit.securityContext | object | `{}` | Security context for Fluent Bit container Ref: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/ |
+| fluentbit.service | object | `nil` | Any valid Fluent Bit `[service]` field can be set here. Values are merged over the chart defaults (`parsersFile`, `httpServer`, and `logLevel` when `fluentbit.logLevel` is set), with the values below taking precedence on conflicts. The keys shown below are only common examples, not an exhaustive list. Note: overriding `parsersFile` or `httpServer` may break parser loading or the metrics/HTTP endpoint. |
 | fluentbit.serviceAccountAnnotations | object | `{}` | Additional custom annotations for Fluent Bit ServiceAccount |
 | fluentbit.serviceAccountName | string | `""` | Name of an existing ServiceAccount, in the FluentBit namespace, for the Fluent Bit pods. When set, the operator doesn't create one and serviceAccountAnnotations is ignored. |
 | fluentbit.serviceMonitor.enable | bool | `false` | Enable Prometheus ServiceMonitor for Fluent Bit |
