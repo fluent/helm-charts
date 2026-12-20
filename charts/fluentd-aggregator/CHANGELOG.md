@@ -14,6 +14,12 @@
 
 ## [UNRELEASED]
 
+## [v1.3.0] - 2026-12-20
+
+### Added
+
+- Add `topologySharding` to create a `StatefulSet`, `HorizontalPodAutoscaler` and `PodDisruptionBudget` per topology domain behind the shared `Service`. ([#784](https://github.com/fluent/helm-charts/pull/784)) @ranyhb
+
 ## [v1.2.1] - 2026-12-18
 
 ### Changed
@@ -49,6 +55,7 @@
 RELEASE LINKS
 -->
 [UNRELEASED]: https://github.com/fluent/helm-charts/tree/main/charts/fluentd-aggregator
+[v1.3.0]: https://github.com/fluent/helm-charts/releases/tag/fluentd-aggregator-1.3.0
 [v1.2.1]: https://github.com/fluent/helm-charts/releases/tag/fluentd-aggregator-1.2.1
 [v1.2.0]: https://github.com/fluent/helm-charts/releases/tag/fluentd-aggregator-1.2.0
 [v1.1.0]: https://github.com/fluent/helm-charts/releases/tag/fluentd-aggregator-1.1.0

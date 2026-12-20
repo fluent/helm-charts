@@ -1,15 +1,22 @@
 {{- if and .Values.podDisruptionBudget.enabled (or .Values.podDisruptionBudget.minAvailable .Values.podDisruptionBudget.maxUnavailable) -}}
+{{- $root := . }}
+{{- range $i, $shard := .Values.topologySharding.shards | default (list "") }}
+{{- with $root }}
+{{- $shardContext := dict "root" . "shard" $shard }}
+{{- if $i }}
+---
+{{- end }}
 apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
-  name: {{ include "fluentd-aggregator.fullname" . }}
+  name: {{ include "fluentd-aggregator.shardName" $shardContext }}
   namespace: {{ .Release.Namespace }}
   labels:
-    {{- include "fluentd-aggregator.labels" . | nindent 4 }}
+    {{- include "fluentd-aggregator.shardLabels" $shardContext | nindent 4 }}
 spec:
   selector:
     matchLabels:
-      {{- include "fluentd-aggregator.selectorLabels" . | nindent 6 }}
+      {{- include "fluentd-aggregator.shardSelectorLabels" $shardContext | nindent 6 }}
 {{- with .Values.podDisruptionBudget.minAvailable }}
   minAvailable: {{ . }}
 {{- end  }}
@@ -21,4 +28,6 @@ spec:
   unhealthyPodEvictionPolicy: {{ . }}
 {{- end  }}
 {{- end  }}
+{{- end }}
+{{- end }}
 {{- end -}}

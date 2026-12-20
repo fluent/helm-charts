@@ -99,6 +99,12 @@ httpRoutes: []
 # -- Number of replicas to create if `autoscaling.enabled` is `false`.
 replicas: 1
 
+topologySharding:
+  # -- Node label key used to pin each shard to its topology domain.
+  key: topology.kubernetes.io/zone
+  # -- Topology domains to shard across; when set a `StatefulSet`, `HorizontalPodAutoscaler` & `PodDisruptionBudget` are created for each shard (see [Topology Sharding](#topology-sharding)).
+  shards: []
+
 autoscaling:
   # -- If `true`, create a `HorizontalPodAutoscaler` to scale the `StatefulSet`.
   enabled: false

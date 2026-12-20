@@ -23,6 +23,13 @@ httpRoutes:
     hostnames:
       - chart-example.local
 
+topologySharding:
+  key: topology.kubernetes.io/zone
+  shards:
+    - us-east-1a
+    - us-east-1b
+    - us-east-1c
+
 autoscaling:
   enabled: true
   minReplicas: 3
@@ -77,7 +84,7 @@ affinity:
 topologySpreadConstraints:
   - maxSkew: 1
     minDomains: 3
-    topologyKey: topology.kubernetes.io/zone
+    topologyKey: kubernetes.io/hostname
     whenUnsatisfiable: DoNotSchedule
     nodeAffinityPolicy: Honor
     nodeTaintsPolicy: Honor

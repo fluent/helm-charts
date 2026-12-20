@@ -147,3 +147,42 @@ Patch topology spread constraints
 {{- include "fluentd-aggregator.patchLabelSelector" (merge (dict "_target" $constraint) $) }}
 {{- end }}
 {{- end }}
+
+{{/*
+Define the workload name for a shard
+*/}}
+{{- define "fluentd-aggregator.shardName" -}}
+{{- $fullname := include "fluentd-aggregator.fullname" .root }}
+{{- if .shard }}
+{{- if not (regexMatch "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$" .shard) }}
+{{- fail (printf "topologySharding.shards: %q is not a valid DNS-1123 label" .shard) }}
+{{- end }}
+{{- $name := printf "%s-%s" $fullname .shard }}
+{{- if gt (len $name) 52 }}
+{{- fail (printf "topologySharding.shards: %q is longer than 52 characters" $name) }}
+{{- end }}
+{{- $name }}
+{{- else }}
+{{- $fullname }}
+{{- end }}
+{{- end }}
+
+{{/*
+Selector labels for a shard
+*/}}
+{{- define "fluentd-aggregator.shardSelectorLabels" -}}
+{{ include "fluentd-aggregator.selectorLabels" .root }}
+{{- with .shard }}
+app.kubernetes.io/component: {{ . }}
+{{- end }}
+{{- end }}
+
+{{/*
+Common labels for a shard
+*/}}
+{{- define "fluentd-aggregator.shardLabels" -}}
+{{ include "fluentd-aggregator.labels" .root }}
+{{- with .shard }}
+app.kubernetes.io/component: {{ . }}
+{{- end }}
+{{- end }}

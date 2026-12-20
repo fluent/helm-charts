@@ -1,10 +1,17 @@
+{{- $root := . }}
+{{- range $i, $shard := .Values.topologySharding.shards | default (list "") }}
+{{- with $root }}
+{{- $shardContext := dict "root" . "shard" $shard }}
+{{- if $i }}
+---
+{{- end }}
 apiVersion: apps/v1
 kind: StatefulSet
 metadata:
-  name: {{ include "fluentd-aggregator.fullname" . }}
+  name: {{ include "fluentd-aggregator.shardName" $shardContext }}
   namespace: {{ .Release.Namespace }}
   labels:
-    {{- include "fluentd-aggregator.labels" . | nindent 4 }}
+    {{- include "fluentd-aggregator.shardLabels" $shardContext | nindent 4 }}
 spec:
   serviceName: {{ ternary (include "fluentd-aggregator.serviceName" .) (include "fluentd-aggregator.headlessServiceName" .) .Values.service.legacy }}
   {{- if not .Values.autoscaling.enabled }}
@@ -26,11 +33,11 @@ spec:
   {{- end }}
   selector:
     matchLabels:
-      {{- include "fluentd-aggregator.selectorLabels" . | nindent 6 }}
+      {{- include "fluentd-aggregator.shardSelectorLabels" $shardContext | nindent 6 }}
   template:
     metadata:
       labels:
-        {{- include "fluentd-aggregator.selectorLabels" . | nindent 8 }}
+        {{- include "fluentd-aggregator.shardSelectorLabels" $shardContext | nindent 8 }}
       {{- with .Values.podLabels }}
         {{- toYaml . | nindent 8 }}
       {{- end }}
@@ -146,7 +153,11 @@ spec:
       {{- with .Values.extraVolumes }}
         {{- toYaml . | nindent 8 }}
       {{- end }}
-      {{- with .Values.nodeSelector }}
+      {{- $nodeSelector := .Values.nodeSelector }}
+      {{- if $shard }}
+      {{- $nodeSelector = merge (dict (required "topologySharding.key is required when topologySharding.shards is set" .Values.topologySharding.key) $shard) (deepCopy .Values.nodeSelector) }}
+      {{- end }}
+      {{- with $nodeSelector }}
       nodeSelector:
         {{- toYaml . | nindent 8 }}
       {{- end }}
@@ -170,7 +181,7 @@ spec:
         name: {{ ternary .Values.persistence.legacyName "data" .Values.persistence.legacy }}
       {{- if not .Values.persistence.legacy }}
         labels:
-          {{- include "fluentd-aggregator.selectorLabels" . | nindent 10 }}
+          {{- include "fluentd-aggregator.shardSelectorLabels" $shardContext | nindent 10 }}
       {{- end }}
       {{- with .Values.persistence.annotations }}
         annotations:
@@ -195,3 +206,5 @@ spec:
     whenScaled: {{ ternary "Retain" "Delete" .Values.persistence.retainScaled }}
   {{- end }}
   {{- end }}
+{{- end }}
+{{- end }}
