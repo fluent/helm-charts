@@ -1,6 +1,6 @@
 # fluentd-aggregator
 
-![Version: 1.2.1](https://img.shields.io/badge/Version-1.2.1-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2.3.1](https://img.shields.io/badge/AppVersion-2.3.1-informational?style=flat-square)
+![Version: 1.3.0](https://img.shields.io/badge/Version-1.3.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2.3.1](https://img.shields.io/badge/AppVersion-2.3.1-informational?style=flat-square)
 
 Helm chart for Fluentd running as an aggregation StatefulSet and using the fluent-plugin-route router.
 
@@ -24,7 +24,7 @@ Helm chart for Fluentd running as an aggregation StatefulSet and using the fluen
 To install the chart using the recommended OCI method you can use the following command.
 
 ```shell
-helm upgrade --install fluentd-aggregator oci://ghcr.io/fluent/helm-charts/fluentd-aggregator --version 1.2.1
+helm upgrade --install fluentd-aggregator oci://ghcr.io/fluent/helm-charts/fluentd-aggregator --version 1.3.0
 ```
 
 #### Verification
@@ -32,7 +32,7 @@ helm upgrade --install fluentd-aggregator oci://ghcr.io/fluent/helm-charts/fluen
 As the OCI chart release is signed by [Cosign](https://github.com/sigstore/cosign) you can verify the chart before installing it by running the following command.
 
 ```shell
-cosign verify --certificate-oidc-issuer https://token.actions.githubusercontent.com --certificate-identity-regexp 'https://github\.com/action-stars/helm-workflows/\.github/workflows/release\.yaml@.+' --certificate-github-workflow-repository fluent/helm-charts --certificate-github-workflow-name Release ghcr.io/fluent/helm-charts/fluentd-aggregator:1.2.1
+cosign verify --certificate-oidc-issuer https://token.actions.githubusercontent.com --certificate-identity-regexp 'https://github\.com/action-stars/helm-workflows/\.github/workflows/release\.yaml@.+' --certificate-github-workflow-repository fluent/helm-charts --certificate-github-workflow-name Release ghcr.io/fluent/helm-charts/fluentd-aggregator:1.3.0
 ```
 
 ### Non-OCI Repository
@@ -41,7 +41,7 @@ Alternatively you can use the legacy non-OCI method via the following commands.
 
 ```shell
 helm repo add fluent https://fluent.github.io/helm-charts/
-helm upgrade --install fluentd-aggregator fluent/fluentd-aggregator --version 1.2.1
+helm upgrade --install fluentd-aggregator fluent/fluentd-aggregator --version 1.3.0
 ```
 
 ## Values
@@ -124,8 +124,33 @@ helm upgrade --install fluentd-aggregator fluent/fluentd-aggregator --version 1.
 | serviceMonitor.endpointConfig | object | `{"path":"/metrics"}` | Additional endpoint configuration for the default `ServiceMonitor` endpoint. |
 | terminationGracePeriodSeconds | int | `nil` | Termination grace period for the pod in seconds. |
 | tolerations | list | `[]` | Node taints which will be tolerated for pod scheduling. |
+| topologySharding.key | string | `"topology.kubernetes.io/zone"` | Node label key used to pin each shard to its topology domain. |
+| topologySharding.shards | list | `[]` | Topology domains to shard across; when set a `StatefulSet`, `HorizontalPodAutoscaler` & `PodDisruptionBudget` are created for each shard (see [Topology Sharding](#topology-sharding)). |
 | topologySpreadConstraints | list | `[]` | Topology spread constraints for pod scheduling. If an explicit label selector is not provided one will be created from the pod selector labels. |
 | updateStrategy | object | `{}` | Update strategy for the `StatefulSet`. |
+
+## Topology Sharding
+
+Setting `topologySharding.shards` creates a `StatefulSet`, `HorizontalPodAutoscaler` and `PodDisruptionBudget` for each shard, all behind the shared `Service`, so each topology domain (e.g. zone) can scale on its own load. Each shard's pods are pinned to their domain with a `nodeSelector` on `topologySharding.key` and labelled with `app.kubernetes.io/component: <shard>`.
+
+```yaml
+topologySharding:
+  key: topology.kubernetes.io/zone
+  shards:
+    - us-east-1a
+    - us-east-1b
+    - us-east-1c
+
+service:
+  trafficDistribution: PreferSameZone
+```
+
+- Pair this with `service.trafficDistribution` set to `PreferSameZone` (or `PreferClose`) so clients send traffic to the shard in their own zone.
+- `replicas`, `autoscaling.minReplicas` & `autoscaling.maxReplicas` apply to each shard, so the minimum total number of pods is the minimum multiplied by the number of shards.
+- Each shard is named `<fullname>-<shard>`; each shard must be a valid DNS-1123 label and the resulting name must be no longer than 52 characters.
+- Don't use a `topologySpreadConstraints` entry on the same key as `topologySharding.key`; a shard only has a single domain so this will block scheduling.
+- Enabling or disabling `topologySharding` replaces the existing `StatefulSet` with new ones, so plan for the old pods being removed when migrating.
+- If `persistence.enabled` is `true` each shard's `PersistentVolumeClaims` will be bound to its domain.
 
 ----------------------------------------------
 
