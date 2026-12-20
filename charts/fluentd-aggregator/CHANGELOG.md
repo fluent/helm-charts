@@ -18,7 +18,7 @@
 
 ### Added
 
-- Add `topologySharding` to create a `StatefulSet`, `HorizontalPodAutoscaler` and `PodDisruptionBudget` per topology domain behind the shared `Service`. ([#775](https://github.com/fluent/helm-charts/issues/775)) @ranyhb
+- Add `topologySharding` to create a `StatefulSet`, `HorizontalPodAutoscaler` and `PodDisruptionBudget` per topology domain behind the shared `Service`. ([#784](https://github.com/fluent/helm-charts/pull/784)) @ranyhb
 
 ## [v1.2.1] - 2026-12-18
 
