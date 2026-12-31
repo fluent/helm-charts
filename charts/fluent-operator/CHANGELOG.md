@@ -14,6 +14,20 @@
 
 ## [UNRELEASED]
 
+## [v4.6.0] - 2026-12-31
+
+### Added
+
+- Add the kmsg input plugin ([#2162](https://github.com/fluent/fluent-operator/pull/2162))
+- Add the shared HTTP server settings to the HTTP-based inputs ([#2175](https://github.com/fluent/fluent-operator/pull/2175))
+- Add the azure_kusto output ([#2173](https://github.com/fluent/fluent-operator/pull/2173))
+
+### Changed
+
+- Updated CRDs with the latest Kubernetes API schemas ([#2189](https://github.com/fluent/fluent-operator/pull/2189))
+- Bumped default Fluent Bit image tag to `5.2.2` ([#2184](https://github.com/fluent/fluent-operator/pull/2184))
+- Bumped fluent-operator to [v3.13.0](https://github.com/fluent/fluent-operator/releases/tag/v3.13.0), which includes security fixes
+
 ## [v4.5.0] - 2026-12-02
 
 ### Added
@@ -120,6 +134,7 @@
 RELEASE LINKS
 -->
 [UNRELEASED]: https://github.com/fluent/helm-charts/tree/main/charts/fluent-operator
+[v4.6.0]: https://github.com/fluent/helm-charts/releases/tag/fluent-operator-4.6.0
 [v4.5.0]: https://github.com/fluent/helm-charts/releases/tag/fluent-operator-4.5.0
 [v4.4.0]: https://github.com/fluent/helm-charts/releases/tag/fluent-operator-4.4.0
 [v4.3.0]: https://github.com/fluent/helm-charts/releases/tag/fluent-operator-4.3.0
